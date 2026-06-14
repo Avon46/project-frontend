@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { axiosInstance } from './axiosInstance'
 import type {
   ApiResponse,
   AppointQueryRequest,
@@ -9,13 +9,11 @@ import type {
   WorkDateResponse,
 } from '@/types/appoint'
 
-const API_BASE_URL = 'http://localhost:8080'
-
 export async function queryAppoint(
   request: AppointQueryRequest,
 ): Promise<ApiResponse<AppointQueryResponse[]>> {
-  const response = await axios.post<ApiResponse<AppointQueryResponse[]>>(
-    `${API_BASE_URL}/api/customer/queryAppoint`,
+  const response = await axiosInstance.post<ApiResponse<AppointQueryResponse[]>>(
+    '/api/customer/queryAppoint',
     request,
   )
 
@@ -25,8 +23,8 @@ export async function queryAppoint(
 export async function updateAppoint(
   request: UpdateAppointRequest,
 ): Promise<ApiResponse<EmptyResponse>> {
-  const response = await axios.post<ApiResponse<EmptyResponse>>(
-    `${API_BASE_URL}/api/customer/updateAppoint`,
+  const response = await axiosInstance.post<ApiResponse<EmptyResponse>>(
+    '/api/customer/updateAppoint',
     request,
   )
 
@@ -36,8 +34,8 @@ export async function updateAppoint(
 export async function getCXLXWorkingDate(
   request: WorkDateRequest,
 ): Promise<ApiResponse<WorkDateResponse>> {
-  const response = await axios.post<ApiResponse<WorkDateResponse>>(
-    `${API_BASE_URL}/api/workdate/getCXLXWorkingDate`,
+  const response = await axiosInstance.post<ApiResponse<WorkDateResponse>>(
+    '/api/workdate/getCXLXWorkingDate',
     request,
   )
 
